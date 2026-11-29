@@ -920,6 +920,7 @@ function catalog(list, gridId, searchId, chipsId, specsFn, emoji, catFilter){
       return true;
     });
     if(!f.length){ grid.innerHTML='<div class="empty">'+(scope().length?'ماكاين حتى نتيجة. جرّب تبدل البحث.':'ماكاين حتى حاجة دابا. رجع من بعد.')+'</div>'; return; }
+    f.sort((a,b)=>(b.price||0)-(a.price||0)); // من الغالي للرخيص تلقائياً
     grid.innerHTML=f.map(p=>{
       const idx=list.indexOf(p);
       const img=p.image?'<img src="'+p.image+'" alt="'+p.name+'" loading="lazy">':emoji;
